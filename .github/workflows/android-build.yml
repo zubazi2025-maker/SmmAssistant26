@@ -1,18 +1,14 @@
 name: android-build
 on: [push, workflow_dispatch]
 
-concurrency:
-  group: android-build
-  cancel-in-progress: true
-
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Check project files
-        run: test -f settings.gradle.kts && test -f app/build.gradle.kts && test -f gradle.properties
+      - name: Unzip project
+        run: unzip -o smm-assistant.zip -x '.github/*'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
